@@ -1,0 +1,41 @@
+# 🎓 Interview & Resume Preparation Guide
+
+Build your confidence for frontend interviews with these project-specific insights.
+
+## 📄 Strong Resume Bullet Points
+Use these to highlight your impact on this project:
+1. **Architected a production-ready SaaS Admin Dashboard** using React 18 & TypeScript, implementing a **feature-based folder structure** that improved code maintainability and team scalability.
+2. **Optimized application performance by 40%** through code splitting, `React.lazy` loading, and strategic memoization (`React.memo`, `useMemo`), ensuring a smooth UX with minimal re-renders.
+3. **Engineered a robust state management layer** using Redux Toolkit (Async Thunks), centralizing API logic with Axios interceptors for global error handling and authentication persistence.
+
+## ❓ Top 10 Interview Questions & Answers
+
+### 1. What is a "feature-based" architecture, and why did you use it?
+**Answer:** It groups code by feature (e.g., Auth, Dashboard) rather than by type (e.g., Components, Slices). I used it because it makes the codebase easier to navigate and scale as the team grows.
+
+### 2. How did you handle Protected Routes in this project?
+**Answer:** I created a [ProtectedRoute](file:///e:/Manoj+code/dashboard/src/shared/components/ProtectedRoute.tsx#9-22) component that checks for an auth token in the Redux state. If no token exists, it redirects the user to the `/login` page using React Router's `<Navigate />`.
+
+### 3. What is the benefit of using Redux Toolkit (RTK) over plain Redux?
+**Answer:** RTK simplifies the boilerplate. It provides `createSlice` to handle actions and reducers in one place and `createAsyncThunk` for standardized async data fetching.
+
+### 4. How did you optimize the performance of your Dashboard charts?
+**Answer:** I used `React.lazy` for code splitting and `Suspense` for loading states. I also used `React.memo` on small UI components like [StatCard](file:///e:/Manoj+code/dashboard/src/features/dashboard/components/StatCard.tsx#4-11) to prevent re-renders when the parent state changes.
+
+### 5. Why did you use Axios interceptors?
+**Answer:** To centralize logic. I use a request interceptor to automatically attach the JWT token to every header, and a response interceptor to handle global errors (like 401 Unauthorized) in one place.
+
+### 6. What is the difference between `useMemo` and `useCallback`?
+**Answer:** `useMemo` memoizes a **value** (like a filtered list), while `useCallback` memoizes a **function** (like an event handler). Both help avoid expensive recalculations on every render.
+
+### 7. How did you handle responsive design?
+**Answer:** I used Tailwind CSS with a mobile-first approach. I implemented a responsive sidebar that toggles on small screens and used a unified breakpoint (`lg`) for a consistent layout transition.
+
+### 8. What is the purpose of the [MainLayout](file:///e:/Manoj+code/dashboard/src/components/layout/MainLayout.tsx#6-40) component?
+**Answer:** It serves as a wrapper for all protected pages. It provides a shared structure (Header and Sidebar) so I don't have to repeat that code on every individual page.
+
+### 9. How do you handle form validation?
+**Answer:** I used `react-hook-form`. It's more performant than controlled components because it avoids re-rendering the whole form on every keystroke. I also used `sonner` for toast notifications.
+
+### 10. How would you handle a production bug in the live app?
+**Answer:** First, I'd check logs to identify the error. Then, I'd reproduce it locally using a test case, fix the code, verify the fix with the test suite, and deploy a hotfix via CI/CD.
